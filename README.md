@@ -64,6 +64,10 @@ MDMAc opens the less common spellings (`.mkd`, `.rmd`, `.qmd`…) on its own. Fo
 - **Change the text size:** ⌘+ and ⌘-, or the magnifying glasses next to the editor buttons. ⌘0 goes back to 100%. The size applies to every window.
 - **Peek without opening:** select a Markdown file in Finder and press the space bar. Quick Look turns on after you open MDMAc once.
 
+<p align="center">
+  <img src="docs/quicklook.gif" width="720" alt="Animation: in Finder, README.md is selected and the space bar pressed; Quick Look shows it rendered by MDMAc, images included. Then the same for Meeting notes.mkd">
+</p>
+
 ## A quick tour
 
 <p align="center">
