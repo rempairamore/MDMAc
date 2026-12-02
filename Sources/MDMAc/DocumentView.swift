@@ -7,6 +7,7 @@ struct DocumentView: View {
 
     @EnvironmentObject private var store: EditorStore
     @StateObject private var model = DocumentModel()
+    @AppStorage(Zoom.key) private var zoom = 1.0
 
     var body: some View {
         NavigationSplitView {
@@ -17,6 +18,14 @@ struct DocumentView: View {
                 .frame(minWidth: 420, minHeight: 300)
         }
         .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                ControlGroup {
+                    Button(action: Zoom.zoomOut) { Label("Zoom Out", systemImage: "minus.magnifyingglass") }
+                        .help("Zoom out (⌘-)")
+                    Button(action: Zoom.zoomIn) { Label("Zoom In", systemImage: "plus.magnifyingglass") }
+                        .help("Zoom in (⌘+)")
+                }
+            }
             // One toolbar item per editor, identified by its whole value: AppKit doesn't resize
             // an existing toolbar item when its content changes, so a changed editor gets a new item.
             ToolbarItemGroup(placement: .primaryAction) {
@@ -31,7 +40,13 @@ struct DocumentView: View {
                 }
             }
         }
-        .onAppear { model.load(text: initialText, fileURL: fileURL) }
+        .onChange(of: zoom) { model.webView.pageZoom = $0 }
+        .onAppear {
+            model.webView.pageZoom = zoom
+            model.load(text: initialText, fileURL: fileURL)
+            if let fileURL { RecentFiles.shared.add(fileURL) }
+            WelcomeWindow.shared.close()
+        }
     }
 }
 
