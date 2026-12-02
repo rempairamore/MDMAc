@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/macOS-13%2B-24292f" alt="Requires macOS 13 or later">
   <img src="https://img.shields.io/badge/Universal-Apple%20silicon%20%7C%20Intel-24292f" alt="Universal binary for Apple silicon and Intel">
   <img src="https://img.shields.io/badge/brew-rempairamore%2Ftap%2Fmdmac-ef9f27" alt="Install with Homebrew: rempairamore/tap/mdmac">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-e76f42" alt="License: GPL-3.0"></a>
 </p>
 
 <p align="center">
@@ -201,6 +202,8 @@ To redraw the icon:
 swift scripts/make-icon.swift /tmp/AppIcon.iconset && iconutil -c icns /tmp/AppIcon.iconset -o Resources/AppIcon.icns
 ```
 
-## Credits
+## License
 
-Markdown is parsed by [marked](https://github.com/markedjs/marked) (MIT), bundled in `Resources/web/marked.js` so MDMAc works offline.
+MDMAc is free software, released under the [GNU General Public License v3.0](LICENSE).
+
+Markdown is parsed by [marked](https://github.com/markedjs/marked), bundled in `Resources/web/marked.js` so MDMAc works offline, under its own MIT license.
