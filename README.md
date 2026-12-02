@@ -16,7 +16,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/window-dark.png">
-    <img src="docs/window-light.png" width="780" alt="An MDMAc window: a table of contents on the left, the rendered Markdown document with a code block and a table on the right, and buttons for TextEdit, CotEditor and VSCodium at the top">
+    <img src="docs/window-light.png" width="780" alt="MDMAc showing its own README: a table of contents on the left, the Homebrew install command and a table of Homebrew commands on the right, and buttons for TextEdit, CotEditor and VSCodium at the top">
   </picture>
 </p>
 
