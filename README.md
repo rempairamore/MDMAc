@@ -1,138 +1,202 @@
-# MDMAc
+<p align="center">
+  <img src="docs/mdmac-icon.png" width="112" height="112" alt="MDMAc app icon: a two-tone capsule with the Markdown mark and the Mac command key">
+</p>
 
-A fast, native Markdown viewer for macOS. Double-click any `.md` file and it opens in a clean preview, with a table of contents on the left and up to three customizable **Open in…** buttons at the top (VS Code, TextEdit, CotEditor, or any app you like).
+<h1 align="center">MDMAc</h1>
 
-- Native SwiftUI app, Universal binary (Apple Silicon and Intel), macOS 13 Ventura or later
-- GitHub-flavored Markdown: tables, task lists, fenced code, strikethrough, autolinks
-- Sidebar table of contents that follows your scroll position
-- Live reload: the preview updates when you save the file in your editor
-- Light, dark, or automatic theme
-- Relative images and links work; links to other `.md` files open in MDMAc
-- Works offline; YAML front matter is hidden
-- Opens every common Markdown spelling: `.md`, `.markdown`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.markdn`, `.mdtxt`, `.mdtext`, plus R Markdown (`.rmd`), Quarto (`.qmd`), and Livebook (`.livemd`)
-- Quick Look: press the space bar on a `.md` file in Finder for an instant preview
+<p align="center"><strong>A lightweight, native Markdown viewer for macOS.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/rempairamore/MDMAc/releases/latest"><img src="https://img.shields.io/github/v/release/rempairamore/MDMAc?color=534ab7&label=release" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-13%2B-24292f" alt="Requires macOS 13 or later">
+  <img src="https://img.shields.io/badge/Universal-Apple%20silicon%20%7C%20Intel-24292f" alt="Universal binary for Apple silicon and Intel">
+  <img src="https://img.shields.io/badge/brew-rempairamore%2Ftap%2Fmdmac-ef9f27" alt="Install with Homebrew: rempairamore/tap/mdmac">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/window-dark.png">
+    <img src="docs/window-light.png" width="780" alt="An MDMAc window: a table of contents on the left, the rendered Markdown document with a code block and a table on the right, and buttons for TextEdit, CotEditor and VSCodium at the top">
+  </picture>
+</p>
+
+MDMAc opens your Markdown files in a clean, rendered preview. A table of contents on the left takes you to any section, and the buttons at the top open the same file in your editor with one click. Press the space bar on a Markdown file in Finder and you get the same preview in Quick Look, without opening the app.
+
+## Features
+
+- **Read, don't edit.** Headings, tables, task lists, code blocks, images and links, rendered the way GitHub renders them. MDMAc never changes your files.
+- **Find your way.** The sidebar lists every heading and highlights the one you are reading. Click a heading to jump to it.
+- **Open in your editor.** Up to three buttons, one per editor: VS Code, TextEdit and CotEditor at first, any app from your Applications folder after.
+- **Always up to date.** Save the file in your editor and the preview refreshes, keeping your place on the page.
+- **Quick Look.** Select a Markdown file in Finder and press the space bar for an instant preview.
+- **Every spelling of Markdown.** `.md`, `.markdown`, `.mkd`, `.mdown`, R Markdown (`.rmd`), Quarto (`.qmd`) and more.
+- **Light and dark.** Follows macOS, or pick one in Settings.
+- **Small and private.** A native app, under 1 MB to download, that works offline and never runs scripts hidden in a document.
 
 ## Install
 
-With [Homebrew](https://brew.sh):
+### Homebrew
 
-```bash
+```sh
 brew install --cask rempairamore/tap/mdmac
 ```
 
-Update with `brew upgrade --cask rempairamore/tap/mdmac`.
+### Download
 
-Or download `MDMAc_v<version>.dmg` from [Releases](https://github.com/rempairamore/MDMAc/releases), open it, and drag **MDMAc** into **Applications**.
+1. From the [latest release](https://github.com/rempairamore/MDMAc/releases/latest), download `MDMAc_v<version>.dmg`. The same app runs on Apple silicon and Intel Macs.
+2. Open it and drag **MDMAc** into **Applications**.
 
-MDMAc is the default app for the less common spellings (`.mkd`, `.rmd`, `.qmd`…) right away. To make it open `.md` and `.markdown` files too, go to **MDMAc › Settings › Make MDMAc the default**. You can also do it in Finder: select a `.md` file, choose **File › Get Info › Open with › MDMAc**, then click **Change All…**.
+> [!NOTE]
+> MDMAc is not notarized by Apple, so macOS stops it the first time you open it. Open **System Settings → Privacy & Security**, click **Open Anyway**, and open MDMAc again. You only do this once per version.
 
-> MDMAc is not notarized by Apple, so macOS blocks it the first time you open it. Open **System Settings › Privacy & Security** and click **Open Anyway**.
+### Make it your Markdown app
 
-## Quick Look (space bar)
+MDMAc opens the less common spellings (`.mkd`, `.rmd`, `.qmd`…) on its own. For `.md` and `.markdown`, open **MDMAc → Settings** (⌘,) and click **Make MDMAc the default**. In Finder you can also select a `.md` file, choose **File → Get Info**, pick MDMAc under **Open with** and click **Change All…**.
 
-MDMAc includes a Quick Look extension: select a `.md` file in Finder and press the space bar to see it rendered, without opening the app. The preview uses the same parser and stylesheet as the app, follows light/dark mode, and shows images that sit next to the file.
+## Quick start
 
-- It is active as soon as MDMAc is in **Applications** and has been opened once.
-- If another app also previews Markdown (for example Glance or QLMarkdown), macOS uses only one of them. To choose, open **System Settings › General › Login Items & Extensions › Quick Look** and turn off the one you don't want.
-- After updating MDMAc, if the old preview still shows, run `qlmanage -r` in Terminal.
+- **Open a file:** double-click it in Finder, drag it onto the MDMAc icon, or use **File → Open** (⌘O).
+- **Jump to a section:** click a heading in the sidebar. The sidebar button at the top left hides it and gives the document the whole window.
+- **Edit it:** click your editor's button at the top. Save, and the preview follows.
+- **Peek without opening:** select a Markdown file in Finder and press the space bar. Quick Look turns on after you open MDMAc once.
 
-## Editor buttons
+## A quick tour
 
-Open **MDMAc › Settings** (⌘,) to configure the toolbar:
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/settings-dark.png">
+    <img src="docs/settings-light.png" width="480" alt="MDMAc Settings: three editor buttons (TextEdit, CotEditor, VSCodium) with arrows to reorder them, and the theme, reload and default app options">
+  </picture>
+</p>
 
-- Pick up to 3 editors from your Applications folder (**Add editor…**)
-- Rename the button label
-- Reorder the buttons with the arrows (top = leftmost)
-- **Restore defaults** brings back VS Code, TextEdit, and CotEditor
+- **Editor buttons:** choose up to three editors with **Add editor…**, rename a button by clicking its label, and change the order with the arrows: the top one is the leftmost in the window. **Restore defaults** brings back VS Code, TextEdit and CotEditor.
+- **Theme:** automatic, light or dark.
+- **Reload when the file changes:** turn it off if you prefer the preview to stay as it was when you opened it.
+- **Links** to other Markdown files open in MDMAc, links to websites open in your browser, and links to other files show them in Finder.
 
-If an editor isn't installed, its button explains how to replace it.
+## Update
 
-## Build from source
+```sh
+brew upgrade --cask rempairamore/tap/mdmac
+```
 
-You need Xcode 15 or later.
+If you downloaded the DMG, drag the new MDMAc into **Applications** and replace the old one. Your settings are kept.
 
-```bash
+## Uninstall
+
+```sh
+brew uninstall --cask rempairamore/tap/mdmac
+```
+
+Add `--zap` to also remove its settings and caches. Without Homebrew, drag MDMAc from **Applications** to the Trash.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| *"MDMAc" can't be opened* | Open **System Settings → Privacy & Security** and click **Open Anyway**. |
+| The space bar shows plain text or another app's preview | Open MDMAc once. If another app also previews Markdown (Glance, QLMarkdown…), turn off the one you don't want under **System Settings → General → Login Items & Extensions → Quick Look**. |
+| Quick Look still shows the old version after an update | Run `qlmanage -r` in Terminal. |
+| `.md` files still open in another app | **MDMAc → Settings → Make MDMAc the default**. |
+| An editor button says the editor isn't installed | Remove it in Settings and choose another editor with **Add editor…**. |
+| An image is missing | MDMAc shows images stored next to the file and images from the web. In Quick Look, images from the web may not appear. |
+
+## Good to know
+
+- MDMAc is a viewer: it reads files and never writes them.
+- Markdown can contain HTML. MDMAc shows it, but never runs scripts from a document, in the app or in Quick Look. Links to files that are not Markdown are shown in Finder, never launched.
+- YAML front matter at the top of a file (between `---` lines) is hidden.
+
+<details>
+<summary><strong>Supported file types</strong></summary>
+
+`.md`, `.markdown`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.markdn`, `.mdtxt`, `.mdtext`, `.rmd` (R Markdown), `.qmd` (Quarto) and `.livemd` (Livebook).
+
+macOS knows the standard Markdown type (`net.daringfireball.markdown`) only for `.md`, `.markdown` and `.mdown`. MDMAc declares its own type, `app.mdmac.markdown`, for the other spellings. The app and Quick Look also accept the Markdown types other apps declare: `public.markdown`, `net.ia.markdown` (iA Writer), `com.unknown.md` and `org.quarto.qmarkdown` (Quarto).
+
+</details>
+
+<details>
+<summary><strong>What MDMAc puts on your Mac</strong></summary>
+
+- `/Applications/MDMAc.app`, with the Quick Look extension inside (`Contents/PlugIns/MDMAcQuickLook.appex`).
+- Settings: `~/Library/Preferences/app.mdmac.MDMAc.plist`.
+- Caches of the preview: `~/Library/Caches/app.mdmac.MDMAc` and `~/Library/WebKit/app.mdmac.MDMAc`.
+- The Quick Look extension's sandbox: `~/Library/Containers/app.mdmac.MDMAc.QuickLook`. The extension can read files, so it can show images next to a document, but cannot write them or reach the network.
+
+`brew uninstall --zap` removes all of them.
+
+</details>
+
+## For developers
+
+### Build it yourself
+
+You need macOS 13 or later and Xcode 15 or later.
+
+```sh
+git clone https://github.com/rempairamore/MDMAc.git
+cd MDMAc
 scripts/build.sh
 ```
 
-This produces:
+`scripts/build.sh` builds `build/MDMAc.app`, a Universal binary (`arm64` + `x86_64`) with the Quick Look extension, signs it ad hoc and packs it into `build/MDMAc_v<version>.dmg`. It also prints the `version` and `sha256` for the Homebrew cask.
 
-- `build/MDMAc.app`: a Universal binary (`arm64` + `x86_64`) with the Quick Look extension in `Contents/PlugIns`, signed ad hoc
-- `build/MDMAc_v<version>.dmg`: the installer
-
-Options (environment variables):
-
-| Variable  | Default  | Meaning |
-|-----------|----------|---------|
-| `VERSION` | contents of the `VERSION` file | `CFBundleShortVersionString` and DMG name |
-| `BUILD`   | same as `VERSION` | `CFBundleVersion` |
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `VERSION` | the `VERSION` file | `CFBundleShortVersionString` and DMG name |
+| `BUILD` | same as `VERSION` | `CFBundleVersion` |
 | `SIGN_ID` | `-` (ad hoc) | Signing identity, for example `"Developer ID Application: Your Name (TEAMID)"` |
 
-For public distribution, sign with a Developer ID and notarize the DMG:
+<details>
+<summary><strong>Signing and notarizing with a Developer ID</strong></summary>
 
-```bash
+```sh
 SIGN_ID="Developer ID Application: Your Name (TEAMID)" scripts/build.sh
 xcrun notarytool submit build/MDMAc_v1.0.0.dmg --keychain-profile <profile> --wait
 xcrun stapler staple build/MDMAc_v1.0.0.dmg
 ```
 
-The app icon, a two-tone capsule with the Markdown mark (M↓) and the Mac command key (⌘), is generated by `scripts/make-icon.swift`. Rebuild it with:
+</details>
 
-```bash
+### Release a new version
+
+1. Raise the number in `VERSION` (for example `1.0.1`) and add a `## v1.0.1` section to `CHANGELOG.md`.
+2. Merge to `main`.
+
+The [release workflow](.github/workflows/release.yml) builds the Universal DMG on GitHub's Macs, attests its build provenance, scans it with [VirusTotal](https://www.virustotal.com) and publishes the release, with the changelog section as notes. Then it opens and merges a pull request in [rempairamore/homebrew-tap](https://github.com/rempairamore/homebrew-tap) that updates `version` and `sha256` in `Casks/mdmac.rb`, once `brew style` and `brew audit --cask --strict --online` pass.
+
+Pull requests only build the DMG and attach it to the run. A tag like `v1.0.1-rc.1` publishes a prerelease and leaves Homebrew alone.
+
+| Repository secret | Used for |
+| --- | --- |
+| `HOMEBREW_TAP_TOKEN` | Updating the tap: a fine-grained token with read and write access to **Contents** and **Pull requests** of `rempairamore/homebrew-tap` |
+| `VIRUSTOTAL_API_KEY` | The VirusTotal scan, skipped without it |
+
+### Where things are
+
+```
+Sources/MDMAc/            The app
+  MDMAcApp.swift          App entry, Markdown types, theme
+  DocumentView.swift      Window: table of contents, preview, editor buttons
+  DocumentModel.swift     Web view, rendering, link handling
+  FileWatcher.swift       Reload on save (also when editors replace the file)
+  Editors.swift           Editor buttons: storage and "Open in…"
+  SettingsView.swift      Settings window
+Sources/MDMAcQuickLook/   The Quick Look extension: Markdown to a self-contained HTML page
+Resources/                Info.plist files, sandbox entitlements, icon, web/ (page, stylesheet, renderer)
+scripts/build.sh          Universal build, signing, DMG
+scripts/make-icon.swift   Draws the app icon
+.github/workflows/        Release and Homebrew tap update
+VERSION, CHANGELOG.md     Version of the next release and its notes
+```
+
+To redraw the icon:
+
+```sh
 swift scripts/make-icon.swift /tmp/AppIcon.iconset && iconutil -c icns /tmp/AppIcon.iconset -o Resources/AppIcon.icns
 ```
 
-## Releasing a new version
+## Credits
 
-1. Update `VERSION` (for example `1.0.1`) and add a `## v1.0.1` section to `CHANGELOG.md`.
-2. Merge to `main`.
-
-The [Release workflow](.github/workflows/release.yml) then builds the Universal DMG on GitHub Actions, attests its build provenance, scans it with VirusTotal, and publishes the GitHub release with the changelog section as notes. Finally it opens and merges a pull request in [rempairamore/homebrew-tap](https://github.com/rempairamore/homebrew-tap) that updates `version` and `sha256` in `Casks/mdmac.rb`, after `brew style` and `brew audit --cask --strict --online` pass.
-
-Pull requests only build the DMG and attach it to the run as an artifact. Tags like `v1.0.1-rc.1` publish a prerelease and don't touch Homebrew.
-
-Repository secrets used by the workflow:
-
-| Secret | Needed for |
-|--------|------------|
-| `HOMEBREW_TAP_TOKEN` | Updating the Homebrew tap: a token with write access to contents and pull requests of `rempairamore/homebrew-tap` |
-| `VIRUSTOTAL_API_KEY` | Optional: the VirusTotal scan is skipped without it |
-
-## File types
-
-macOS defines the standard Markdown type (`net.daringfireball.markdown`) for `.md`, `.markdown`, and `.mdown` only. MDMAc declares its own type, `app.mdmac.markdown`, a kind of Markdown, for the other spellings. The app and the Quick Look extension also accept Markdown types declared by other apps: `public.markdown`, `net.ia.markdown` (iA Writer), `com.unknown.md`, and `org.quarto.qmarkdown` (Quarto). The list lives in `Resources/Info.plist`, `Resources/QuickLook/Info.plist`, and `UTType.markdownTypes`.
-
-## Project layout
-
-```
-Sources/MDMAc/
-  MDMAcApp.swift       App entry, document type, theme
-  DocumentView.swift   Window: sidebar table of contents + preview + editor toolbar
-  DocumentModel.swift  Web view, rendering, link handling
-  FileWatcher.swift    Live reload (survives editors' atomic saves)
-  Editors.swift        Editor buttons: storage and "Open in…"
-  SettingsView.swift   Settings window
-Sources/MDMAcQuickLook/
-  main.swift           Extension entry point (NSExtensionMain)
-  PreviewProvider.swift  Quick Look preview: Markdown -> self-contained HTML
-Resources/
-  Info.plist           Bundle info and .md file association
-  AppIcon.icns
-  web/                 index.html, style.css, render.js, marked.js
-  QuickLook/           Extension Info.plist and sandbox entitlements
-scripts/
-  build.sh             Universal build, app bundle, signing, DMG
-.github/workflows/
-  release.yml          Release + Homebrew tap update
-VERSION                Version of the next release
-CHANGELOG.md           Release notes, one section per version
-  make-icon.swift      Icon generator
-```
-
-## Security
-
-Markdown files can contain raw HTML. MDMAc renders it but never runs scripts from the document, in the app or in Quick Look. A Content Security Policy blocks `<script>` tags, inline event handlers, frames, and network requests, and MDMAc injects its own rendering code natively. Links to local non-Markdown files are revealed in Finder instead of being launched. The Quick Look extension runs in the App Sandbox with read-only file access, used only to inline images referenced by the document.
-
-## Third-party
-
-- [marked](https://github.com/markedjs/marked) v15.0.12 (MIT): Markdown parser, bundled in `Resources/web/marked.js`
+Markdown is parsed by [marked](https://github.com/markedjs/marked) (MIT), bundled in `Resources/web/marked.js` so MDMAc works offline.
