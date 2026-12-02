@@ -1,0 +1,75 @@
+window.MDMAc = (() => {
+  const post = (msg) => window.webkit.messageHandlers.mdmac.postMessage(msg);
+  const content = document.getElementById('content');
+  let headings = [];
+  let active = -1;
+
+  // GitHub-style anchors so links like [x](#my-title) work.
+  function slug(text, used) {
+    const base = text.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+    let s = base, n = 1;
+    while (used.has(s)) s = `${base}-${n++}`;
+    used.add(s);
+    return s;
+  }
+
+  function render(p, keepScroll) {
+    const y = window.scrollY;
+    const base = document.querySelector('base') || document.head.appendChild(document.createElement('base'));
+    base.href = p.base;
+    const md = p.md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''); // drop YAML front matter
+    content.innerHTML = marked.parse(md, { gfm: true });
+
+    const used = new Set();
+    headings = [...content.querySelectorAll('h1, h2, h3, h4, h5, h6')];
+    headings.forEach((h) => { h.id = h.id || slug(h.textContent, used); });
+    post({ type: 'toc', items: headings.map((h) => ({ level: +h.tagName[1], text: h.textContent.trim() })) });
+
+    window.scrollTo(0, keepScroll ? y : 0);
+    active = -1;
+    spy();
+  }
+
+  let pinnedUntil = 0; // after a sidebar click, keep that heading selected while scrolling
+
+  function setActive(i) {
+    if (i !== active) { active = i; post({ type: 'active', index: i < 0 ? null : i }); }
+  }
+
+  function spy() {
+    if (Date.now() < pinnedUntil) return;
+    const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let i = headings.length - 1;
+    if (!atBottom) while (i >= 0 && headings[i].getBoundingClientRect().top > 80) i--;
+    setActive(i);
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; spy(); });
+  });
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    e.preventDefault();
+    const href = a.getAttribute('href');
+    if (href.startsWith('#')) {
+      document.getElementById(decodeURIComponent(href.slice(1)))?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      post({ type: 'open', url: a.href });
+    }
+  });
+
+  return {
+    render,
+    scrollToHeading: (i) => {
+      if (!headings[i]) return;
+      pinnedUntil = Date.now() + 800;
+      setActive(i);
+      headings[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+  };
+})();

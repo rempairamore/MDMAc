@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key><string>MDMAc</string>
+	<key>CFBundleDisplayName</key><string>MDMAc</string>
+	<key>CFBundleExecutable</key><string>MDMAc</string>
+	<key>CFBundleIdentifier</key><string>app.mdmac.MDMAc</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
+	<key>CFBundleVersion</key><string>__BUILD__</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>LSMinimumSystemVersion</key><string>13.0</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.developer-tools</string>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSHumanReadableCopyright</key><string>MDMAc — a Markdown viewer for macOS</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key><string>Markdown document</string>
+			<key>CFBundleTypeRole</key><string>Viewer</string>
+			<key>LSHandlerRank</key><string>Default</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>net.daringfireball.markdown</string>
+				<string>app.mdmac.markdown</string>
+				<string>public.markdown</string>
+				<string>net.ia.markdown</string>
+				<string>com.unknown.md</string>
+				<string>org.quarto.qmarkdown</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key><string>Text</string>
+			<key>CFBundleTypeRole</key><string>Viewer</string>
+			<key>LSHandlerRank</key><string>Alternate</string>
+			<key>LSItemContentTypes</key><array><string>public.plain-text</string></array>
+		</dict>
+	</array>
+	<!-- macOS already defines net.daringfireball.markdown for .md/.markdown/.mdown (this import only
+	     matters where it doesn't). The other spellings get MDMAc's own type, a kind of Markdown. -->
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key><string>net.daringfireball.markdown</string>
+			<key>UTTypeDescription</key><string>Markdown document</string>
+			<key>UTTypeConformsTo</key><array><string>public.plain-text</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array><string>md</string><string>markdown</string><string>mdown</string></array>
+				<key>public.mime-type</key><array><string>text/markdown</string></array>
+			</dict>
+		</dict>
+	</array>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key><string>app.mdmac.markdown</string>
+			<key>UTTypeDescription</key><string>Markdown document</string>
+			<key>UTTypeConformsTo</key><array><string>net.daringfireball.markdown</string><string>public.plain-text</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>mdwn</string><string>mkd</string><string>mkdn</string><string>mkdown</string>
+					<string>markdn</string><string>mdtxt</string><string>mdtext</string>
+					<string>rmd</string><string>qmd</string><string>livemd</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>
