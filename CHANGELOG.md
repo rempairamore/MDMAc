@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.1
+
+- Quick Look now shows local images written as HTML, such as `<img src="docs/icon.png">` and `<picture>` light/dark images, common in GitHub READMEs. Before, only Markdown images (`![](…)`) appeared.
+
 ## v1.0.0
 
 - Native Markdown viewer: rendered preview, table of contents sidebar that follows the scroll position, live reload when the file changes, light/dark theme

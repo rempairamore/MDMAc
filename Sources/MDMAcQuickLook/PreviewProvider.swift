@@ -29,11 +29,18 @@ enum MarkdownPage {
         let inlineImage: @convention(block) (String) -> String? = { imageDataURI($0, relativeTo: dir) }
         ctx.setObject(inlineImage, forKeyedSubscript: "mdmacImage" as NSString)
         ctx.setObject(source, forKeyedSubscript: "mdmacSource" as NSString)
+        // Quick Look has no base URL, so local images become data: URIs: Markdown images
+        // and raw HTML ones (<img src>, <picture><source srcset>, as in many GitHub READMEs).
         let body = ctx.evaluateScript("""
+            const local = (u) => !/^([a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(u);
+            const inline = (u) => (local(u) && mdmacImage(u)) || u;
+            const inlineSet = (v) => v.split(',').map((c) => c.trim().replace(/^\\S+/, inline)).join(', ');
             marked.parse(mdmacSource.replace(/^---\\r?\\n[\\s\\S]*?\\r?\\n---\\r?\\n/, ''), {
               gfm: true,
               walkTokens(t) {
-                if (t.type === 'image' && !/^[a-z][a-z0-9+.-]*:/i.test(t.href)) t.href = mdmacImage(t.href) || t.href;
+                if (t.type === 'image') t.href = inline(t.href);
+                if (t.type === 'html') t.text = t.text.replace(/(\\s(src|srcset)\\s*=\\s*)(["'])(.*?)\\3/gi,
+                  (m, pre, attr, q, v) => pre + q + (attr.toLowerCase() === 'srcset' ? inlineSet(v) : inline(v)) + q);
               },
             })
             """)
