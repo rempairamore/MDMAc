@@ -20,38 +20,46 @@
 
 <p align="center"><sub>The screenshots show the Dracula theme. Unless you pick a theme, MDMAc follows the light or dark look of macOS.</sub></p>
 
-MDMAc opens your Markdown files in a clean, rendered preview. A table of contents on the left takes you to any section, and the buttons at the top open the same file in your editor with one click. Press the space bar on a Markdown file in Finder and you get the same preview in Quick Look, without opening the app. YAML, TOML, `.env`, Dockerfile and `.gitignore` files open too, with syntax highlighting.
+MDMAc is a lightweight Markdown viewer for macOS that makes reading and navigating Markdown files effortless. Enjoy live previews and instant Quick Look support directly in Finder.
 
 ## Features
 
-- **Read, don't edit.** Headings, tables, task lists, code blocks, images and links, rendered the way GitHub renders them. MDMAc never changes your files.
-- **Find your way.** The sidebar lists every heading and highlights the one you are reading. Click a heading to jump to it.
-- **Find a word.** Press ⌘F: every match is highlighted and counted, and Return takes you to the next one.
-- **Open in your editor.** Up to three buttons, one per editor. At first they are the ones you have among VS Code (or VSCodium), TextEdit and CotEditor; after, any app from your Applications folder.
-- **Always up to date.** Save the file in your editor and the preview refreshes, keeping your place on the page.
-- **Your size.** Zoom in and out with ⌘+ and ⌘-, or with the buttons at the top. MDMAc remembers it.
-- **Pick up where you left off.** The welcome window lists the files you opened recently.
-- **Quick Look.** Select a Markdown file in Finder and press the space bar for an instant preview.
-- **Every spelling of Markdown.** `.md`, `.markdown`, `.mkd`, `.mdown`, R Markdown (`.rmd`), Quarto (`.qmd`), MDX (`.mdx`), rules for AI assistants (`.mdc`, `.cursorrules`) and more. A `CHANGELOG` or `TODO` without an extension opens too.
-- **Config files too.** YAML (`.yaml`, `.yml`), TOML (`pyproject.toml`, `uv.lock`), `.env` files, Dockerfiles and ignore files (`.gitignore`, `.dockerignore`) open with syntax highlighting and line numbers, in the app and in Quick Look. The sidebar lists the YAML keys, the TOML tables, the variables, the build stages or the sections.
-- **Light, dark or Dracula.** Follows macOS, or pick a theme in Settings. [Dracula](https://draculatheme.com) colors the document, the sidebar and the Quick Look preview.
-- **Small and private.** A native app, under 1 MB to download, that works offline and never runs scripts hidden in a document.
+- **Quick Look in Finder.** Press the space bar on a Markdown file and read it fully rendered. No app to open.
+- **Live preview next to your editor.** One click opens the file in VS Code, VSCodium, CotEditor or any app you choose. Save, and the preview updates by itself.
+- **GitHub-style rendering.** Tables, task lists, code blocks and images look the way they do on GitHub, with a table of contents for long documents.
+- **Not only Markdown.** YAML, TOML, `.env` and Dockerfiles open with syntax highlighting, in the app and in Quick Look.
+- **Native and tiny.** A real Mac app under 1 MB, for Apple silicon and Intel. Works offline and never changes your files.
 
 ## Install
 
 ### Homebrew
 
+Install:
+
 ```sh
 brew install --cask rempairamore/tap/mdmac
 ```
 
-### Download
+Update:
 
-1. From the [latest release](https://github.com/rempairamore/MDMAc/releases/latest), download `MDMAc_v<version>.dmg`. The same app runs on Apple silicon and Intel Macs.
-2. Open it and drag **MDMAc** into **Applications**.
+```sh
+brew upgrade --cask rempairamore/tap/mdmac
+```
+
+Uninstall (add `--zap` to remove its settings and caches too):
+
+```sh
+brew uninstall --cask rempairamore/tap/mdmac
+```
 
 > [!NOTE]
 > MDMAc is not notarized by Apple, so macOS stops it the first time you open it. Open **System Settings → Privacy & Security**, click **Open Anyway**, and open MDMAc again. You only do this once per version.
+
+### Manual install
+
+- **Install:** download `MDMAc_v<version>.dmg` from the [latest release](https://github.com/rempairamore/MDMAc/releases/latest), open it and drag **MDMAc** into **Applications**. The same app runs on Apple silicon and Intel Macs.
+- **Update:** download the new DMG and drag MDMAc into **Applications**, replacing the old one. Your settings are kept.
+- **Uninstall:** drag MDMAc from **Applications** to the Trash.
 
 ### Make it your Markdown app
 
@@ -89,22 +97,6 @@ YAML, TOML, `.env`, Dockerfile and ignore files keep opening in your editor: MDM
 - **Theme:** automatic, light, dark or Dracula. Quick Look follows macOS for light and dark, and uses Dracula when you pick it here.
 - **Reload when the file changes:** turn it off if you prefer the preview to stay as it was when you opened it.
 - **Links** to other Markdown files open in MDMAc, links to websites open in your browser, and links to other files show them in Finder.
-
-## Update
-
-```sh
-brew upgrade --cask rempairamore/tap/mdmac
-```
-
-If you downloaded the DMG, drag the new MDMAc into **Applications** and replace the old one. Your settings are kept.
-
-## Uninstall
-
-```sh
-brew uninstall --cask rempairamore/tap/mdmac
-```
-
-Add `--zap` to also remove its settings and caches. Without Homebrew, drag MDMAc from **Applications** to the Trash.
 
 ## Troubleshooting
 
@@ -147,10 +139,6 @@ Add `--zap` to also remove its settings and caches. Without Homebrew, drag MDMAc
 
 The file name decides. In Quick Look, the variants are recognized when they end with `.example`, `.sample`, `.dist`, `.env`, `.local`, `.dev`, `.development`, `.prod`, `.production`, `.staging`, `.test` or `.dockerfile`; the app opens all of them. `.mdx`, `.mdc` and `.lock` are listed the same way.
 
-macOS knows the standard Markdown type (`net.daringfireball.markdown`) only for `.md`, `.markdown` and `.mdown`. MDMAc declares its own type, `app.mdmac.markdown`, for the other spellings. The app and Quick Look also accept the Markdown types other apps declare: `public.markdown`, `net.ia.markdown` (iA Writer), `com.unknown.md` and `org.quarto.qmarkdown` (Quarto).
-
-YAML has a system type, `public.yaml`. TOML has one (`public.toml`) only where an app declares it, so MDMAc declares it too. `Dockerfile` and `.env` have none (`public.data`), and their variants get a dynamic type from their extension: Quick Look matches those types exactly, so `Resources/QuickLook/Info.plist` lists them one by one.
-
 </details>
 
 <details>
@@ -165,77 +153,9 @@ YAML has a system type, `public.yaml`. TOML has one (`public.toml`) only where a
 
 </details>
 
-## For developers
+## Development
 
-### Build it yourself
-
-You need macOS 13 or later and Xcode 15 or later.
-
-```sh
-git clone https://github.com/rempairamore/MDMAc.git
-cd MDMAc
-scripts/build.sh
-```
-
-`scripts/build.sh` builds `build/MDMAc.app`, a Universal binary (`arm64` + `x86_64`) with the Quick Look extension, signs it ad hoc and packs it into `build/MDMAc_v<version>.dmg`. It also prints the `version` and `sha256` for the Homebrew cask.
-
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `VERSION` | the `VERSION` file | `CFBundleShortVersionString` and DMG name |
-| `BUILD` | same as `VERSION` | `CFBundleVersion` |
-| `SIGN_ID` | `-` (ad hoc) | Signing identity, for example `"Developer ID Application: Your Name (TEAMID)"` |
-
-<details>
-<summary><strong>Signing and notarizing with a Developer ID</strong></summary>
-
-```sh
-SIGN_ID="Developer ID Application: Your Name (TEAMID)" scripts/build.sh
-xcrun notarytool submit build/MDMAc_v1.0.0.dmg --keychain-profile <profile> --wait
-xcrun stapler staple build/MDMAc_v1.0.0.dmg
-```
-
-</details>
-
-### Release a new version
-
-1. Raise the number in `VERSION` (for example `1.0.1`) and add a `## v1.0.1` section to `CHANGELOG.md`.
-2. Merge to `main`.
-
-The [release workflow](.github/workflows/release.yml) builds the Universal DMG on GitHub's Macs, attests its build provenance, scans it with [VirusTotal](https://www.virustotal.com) and publishes the release, with the changelog section as notes. Then it opens and merges a pull request in [rempairamore/homebrew-tap](https://github.com/rempairamore/homebrew-tap) that updates `version` and `sha256` in `Casks/mdmac.rb`, once `brew style` and `brew audit --cask --strict --online` pass.
-
-Pull requests only build the DMG and attach it to the run. A tag like `v1.0.1-rc.1` publishes a prerelease and leaves Homebrew alone.
-
-| Repository secret | Used for |
-| --- | --- |
-| `HOMEBREW_TAP_TOKEN` | Updating the tap: a fine-grained token with read and write access to **Contents** and **Pull requests** of `rempairamore/homebrew-tap` |
-| `VIRUSTOTAL_API_KEY` | The VirusTotal scan, skipped without it |
-
-### Where things are
-
-```
-Sources/MDMAc/            The app
-  MDMAcApp.swift          App entry, Markdown types, theme
-  DocumentView.swift      Window: table of contents, preview, find bar, zoom and editor buttons
-  Welcome.swift           Welcome window and recent files
-  DocumentModel.swift     Web view, rendering, link handling
-  FileWatcher.swift       Reload on save (also when editors replace the file)
-  Editors.swift           Editor buttons: storage and "Open in…"
-  SettingsView.swift      Settings window
-Sources/MDMAcQuickLook/   The Quick Look extension: a file to a self-contained HTML page
-Resources/                Info.plist files, sandbox entitlements, icon, web/ (page, stylesheet, renderer)
-  web/code.js             Which view a file name gets, and the code view (YAML, TOML, dotenv, Dockerfile, ignore files); shared by the app and Quick Look
-tests/code.test.js        Checks for code.js: node tests/code.test.js
-scripts/build.sh          Universal build, signing, DMG
-scripts/make-icon.swift   Draws the app icon
-.github/workflows/        Release and Homebrew tap update
-VERSION, CHANGELOG.md     Version of the next release and its notes
-```
-
-To redraw the icon:
-
-```sh
-swift scripts/make-icon.swift /tmp/AppIcon.iconset && iconutil -c icns /tmp/AppIcon.iconset -o Resources/AppIcon.icns
-```
+To build MDMAc from source, release a version or find your way around the code, read [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## License
 
