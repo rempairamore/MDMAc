@@ -70,6 +70,7 @@ struct DocumentView: View {
 /// The bar above the document: type to search, Return or the arrows for the next match, Esc to close.
 private struct FindBar: View {
     @ObservedObject var model: DocumentModel
+    @AppStorage("theme") private var theme = Theme.system
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -90,7 +91,9 @@ private struct FindBar: View {
         .controlSize(.small)
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
-        .background(.bar)
+        // Only behind the bar itself: by default a background also fills the title bar above it.
+        .background(theme == .dracula ? AnyShapeStyle(Color(nsColor: Theme.draculaSidebar)) : AnyShapeStyle(.bar),
+                    ignoresSafeAreaEdges: [])
         .onChange(of: model.findFocus) { _ in focused = true }
         .onAppear { focused = true }
     }
