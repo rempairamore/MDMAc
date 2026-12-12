@@ -23,7 +23,7 @@ sed -e "s/__VERSION__/$VERSION/" -e "s/__BUILD__/$BUILD/" Resources/Info.plist >
 APPEX="$APP/Contents/PlugIns/MDMAcQuickLook.appex"
 mkdir -p "$APPEX/Contents/MacOS" "$APPEX/Contents/Resources"
 cp "$BIN_DIR/MDMAcQuickLook" "$APPEX/Contents/MacOS/"
-cp Resources/web/marked.js Resources/web/style.css "$APPEX/Contents/Resources/"
+cp Resources/web/marked.js Resources/web/code.js Resources/web/style.css "$APPEX/Contents/Resources/"
 sed -e "s/__VERSION__/$VERSION/" -e "s/__BUILD__/$BUILD/" Resources/QuickLook/Info.plist > "$APPEX/Contents/Info.plist"
 
 # Sign inside-out: the extension (sandboxed) first, then the app.

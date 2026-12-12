@@ -24,7 +24,7 @@ final class DocumentModel: NSObject, ObservableObject, WKNavigationDelegate {
         let config = WKWebViewConfiguration()
         let content = config.userContentController
         // Scripts are injected natively, so the page CSP can forbid every script from the markdown.
-        for name in ["marked", "render"] {
+        for name in ["marked", "code", "render"] {
             if let url = Bundle.main.url(forResource: name, withExtension: "js", subdirectory: "web"),
                let source = try? String(contentsOf: url, encoding: .utf8) {
                 content.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
@@ -58,6 +58,14 @@ final class DocumentModel: NSObject, ObservableObject, WKNavigationDelegate {
         }
     }
 
+    /// Tells the page which theme is picked, and tints the title bar to match Dracula.
+    func applyTheme() {
+        let theme = Theme.current
+        webView.evaluateJavaScript("MDMAc.setTheme('\(theme.rawValue)')")
+        webView.window?.titlebarAppearsTransparent = theme == .dracula
+        webView.window?.backgroundColor = theme == .dracula ? Theme.draculaBackground : .windowBackgroundColor
+    }
+
     func scrollTo(heading index: Int) {
         webView.evaluateJavaScript("MDMAc.scrollToHeading(\(index))")
     }
@@ -66,6 +74,7 @@ final class DocumentModel: NSObject, ObservableObject, WKNavigationDelegate {
         guard ready else { return }
         let payload: [String: String] = [
             "md": text,
+            "name": fileURL?.lastPathComponent ?? "",  // picks Markdown or a code view (code.js)
             "base": fileURL?.deletingLastPathComponent().absoluteString ?? "",
         ]
         guard let data = try? JSONSerialization.data(withJSONObject: payload),
@@ -123,6 +132,7 @@ final class DocumentModel: NSObject, ObservableObject, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         ready = true
+        applyTheme()
         render(keepScroll: false)
     }
 }

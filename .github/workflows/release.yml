@@ -16,6 +16,7 @@ on:
       - "Sources/**"
       - "Resources/**"
       - "scripts/**"
+      - "tests/**"
       - "Package.swift"
       - "VERSION"
       - ".github/workflows/release.yml"
@@ -110,6 +111,9 @@ jobs:
           XCODE_VERSION=$(xcodebuild -version)
           echo "$XCODE_VERSION"
           swift --version
+
+      - name: Run tests
+        run: node tests/code.test.js
 
       # Ad-hoc signature: MDMAc keeps no Keychain items, so it needs no stable signing identity
       - name: Build universal DMG

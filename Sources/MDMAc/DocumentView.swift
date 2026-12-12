@@ -8,10 +8,13 @@ struct DocumentView: View {
     @EnvironmentObject private var store: EditorStore
     @StateObject private var model = DocumentModel()
     @AppStorage(Zoom.key) private var zoom = 1.0
+    @AppStorage("theme") private var theme = Theme.system
 
     var body: some View {
         NavigationSplitView {
             TableOfContents(model: model)
+                .scrollContentBackground(theme == .dracula ? .hidden : .automatic)
+                .background(theme == .dracula ? AnyShapeStyle(Color(nsColor: Theme.draculaSidebar)) : AnyShapeStyle(.clear))
                 .navigationSplitViewColumnWidth(min: 160, ideal: 210, max: 320)
         } detail: {
             WebViewHost(webView: model.webView)
@@ -41,9 +44,11 @@ struct DocumentView: View {
             }
         }
         .onChange(of: zoom) { model.webView.pageZoom = $0 }
+        .onChange(of: theme) { _ in model.applyTheme() }
         .onAppear {
             model.webView.pageZoom = zoom
             model.load(text: initialText, fileURL: fileURL)
+            DispatchQueue.main.async { model.applyTheme() }  // once the web view is in its window
             if let fileURL { RecentFiles.shared.add(fileURL) }
             WelcomeWindow.shared.close()
         }
