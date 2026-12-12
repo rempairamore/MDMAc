@@ -66,6 +66,52 @@ final class DocumentModel: NSObject, ObservableObject, WKNavigationDelegate {
         webView.window?.backgroundColor = theme == .dracula ? Theme.draculaBackground : .windowBackgroundColor
     }
 
+    // MARK: - Find
+
+    @Published var findVisible = false
+    @Published var findQuery = "" {
+        didSet { if findVisible, findQuery != oldValue { startFind() } }  // search as the query is typed
+    }
+    @Published private(set) var findStatus = ""  // "3 of 12", "Not found" or nothing
+    @Published private(set) var findFocus = 0    // changes when the find field should take the cursor
+    private var findTotal = 0
+
+    /// Opens the find bar, or puts the cursor back in it. A query left from before is searched again.
+    func showFind() {
+        findVisible = true
+        findFocus += 1
+        if !findQuery.isEmpty { startFind() }
+    }
+
+    func hideFind() {
+        findVisible = false
+        webView.evaluateJavaScript("MDMAc.endFind()")
+        webView.window?.makeFirstResponder(webView)
+    }
+
+    /// A new search (the query or the document changed): marks every match.
+    func startFind(scroll: Bool = true) {
+        let query = findQuery
+        guard let json = try? JSONEncoder().encode(query), let literal = String(data: json, encoding: .utf8) else { return }
+        webView.evaluateJavaScript("MDMAc.find(\(literal), \(scroll))") { [weak self] result, _ in
+            guard let self, query == self.findQuery, let found = result as? [Int], found.count == 2 else { return }
+            self.findTotal = found[0]
+            self.showPosition(found[1])
+        }
+    }
+
+    /// Moves to the next or the previous match, wrapping around.
+    func find(backwards: Bool) {
+        guard findVisible else { return showFind() }
+        webView.evaluateJavaScript("MDMAc.findStep(\(backwards ? -1 : 1))") { [weak self] position, _ in
+            self?.showPosition(position as? Int ?? 0)
+        }
+    }
+
+    private func showPosition(_ position: Int) {
+        findStatus = findQuery.isEmpty ? "" : findTotal == 0 ? "Not found" : "\(position) of \(findTotal)"
+    }
+
     func scrollTo(heading index: Int) {
         webView.evaluateJavaScript("MDMAc.scrollToHeading(\(index))")
     }
@@ -80,6 +126,7 @@ final class DocumentModel: NSObject, ObservableObject, WKNavigationDelegate {
         guard let data = try? JSONSerialization.data(withJSONObject: payload),
               let json = String(data: data, encoding: .utf8) else { return }
         webView.evaluateJavaScript("MDMAc.render(\(json), \(keepScroll))")
+        if findVisible { startFind(scroll: false) }  // the new page has no marks yet
     }
 
     // MARK: - Messages from render.js

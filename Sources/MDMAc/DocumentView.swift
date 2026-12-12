@@ -17,10 +17,22 @@ struct DocumentView: View {
                 .background(theme == .dracula ? AnyShapeStyle(Color(nsColor: Theme.draculaSidebar)) : AnyShapeStyle(.clear))
                 .navigationSplitViewColumnWidth(min: 160, ideal: 210, max: 320)
         } detail: {
-            WebViewHost(webView: model.webView)
-                .frame(minWidth: 420, minHeight: 300)
+            VStack(spacing: 0) {
+                if model.findVisible {
+                    FindBar(model: model)
+                    Divider()
+                }
+                WebViewHost(webView: model.webView)
+            }
+            .frame(minWidth: 420, minHeight: 300)
         }
+        .focusedSceneValue(\.documentModel, model)  // for the Find commands of the Edit menu
         .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { model.showFind() } label: { Label("Find", systemImage: "text.magnifyingglass") }
+                    .labelStyle(.titleAndIcon)
+                    .help("Find in the document (⌘F)")
+            }
             ToolbarItem(placement: .primaryAction) {
                 ControlGroup {
                     Button(action: Zoom.zoomOut) { Label("Zoom Out", systemImage: "minus.magnifyingglass") }
@@ -52,6 +64,38 @@ struct DocumentView: View {
             if let fileURL { RecentFiles.shared.add(fileURL) }
             WelcomeWindow.shared.close()
         }
+    }
+}
+
+/// The bar above the document: type to search, Return or the arrows for the next match, Esc to close.
+private struct FindBar: View {
+    @ObservedObject var model: DocumentModel
+    @AppStorage("theme") private var theme = Theme.system
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            TextField("Find in document", text: $model.findQuery)
+                .textFieldStyle(.plain)
+                .focused($focused)
+                .onSubmit { model.find(backwards: false) }
+            Text(model.findStatus).font(.callout).foregroundStyle(.secondary)
+            Button { model.find(backwards: true) } label: { Image(systemName: "chevron.up") }
+                .help("Previous match (⇧⌘G)")
+            Button { model.find(backwards: false) } label: { Image(systemName: "chevron.down") }
+                .help("Next match (⌘G)")
+            Button("Done") { model.hideFind() }
+                .keyboardShortcut(.cancelAction)
+        }
+        .controlSize(.small)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
+        // Only behind the bar itself: by default a background also fills the title bar above it.
+        .background(theme == .dracula ? AnyShapeStyle(Color(nsColor: Theme.draculaSidebar)) : AnyShapeStyle(.bar),
+                    ignoresSafeAreaEdges: [])
+        .onChange(of: model.findFocus) { _ in focused = true }
+        .onAppear { focused = true }
     }
 }
 

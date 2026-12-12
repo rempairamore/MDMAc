@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.0
+
+- Find in the document: click **Find** in the toolbar or press ⌘F. Every match is highlighted and counted ("3 of 12"). Return or ⌘G goes to the next match, ⇧⌘G to the previous one, and Esc closes the bar. It works in Markdown and in the code views, and keeps up when the file changes.
+
 ## v1.2.1
 
 - Editor buttons only show editors that are installed, and the first one is VS Code or, without it, VSCodium. Before, a VS Code button appeared on every Mac.
