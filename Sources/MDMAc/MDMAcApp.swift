@@ -101,8 +101,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+/// The document of the front window, for menu commands that act on it.
+private struct DocumentModelKey: FocusedValueKey {
+    typealias Value = DocumentModel
+}
+
+extension FocusedValues {
+    var documentModel: DocumentModel? {
+        get { self[DocumentModelKey.self] }
+        set { self[DocumentModelKey.self] = newValue }
+    }
+}
+
 struct AppCommands: Commands {
+    @FocusedValue(\.documentModel) private var document
+
     var body: some Commands {
+        CommandGroup(after: .pasteboard) {
+            Divider()
+            Button("Find…") { document?.showFind() }.keyboardShortcut("f")
+                .disabled(document == nil)
+            Button("Find Next") { document?.find(backwards: false) }.keyboardShortcut("g")
+                .disabled(document == nil)
+            Button("Find Previous") { document?.find(backwards: true) }.keyboardShortcut("g", modifiers: [.command, .shift])
+                .disabled(document == nil)
+        }
         CommandGroup(before: .toolbar) {
             Button("Actual Size") { Zoom.set(1) }.keyboardShortcut("0")
             Button("Zoom In") { Zoom.zoomIn() }.keyboardShortcut("+")

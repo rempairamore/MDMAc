@@ -27,6 +27,7 @@ MDMAc opens your Markdown files in a clean, rendered preview. A table of content
 
 - **Read, don't edit.** Headings, tables, task lists, code blocks, images and links, rendered the way GitHub renders them. MDMAc never changes your files.
 - **Find your way.** The sidebar lists every heading and highlights the one you are reading. Click a heading to jump to it.
+- **Find a word.** Press ⌘F: every match is highlighted and counted, and Return takes you to the next one.
 - **Open in your editor.** Up to three buttons, one per editor. At first they are the ones you have among VS Code (or VSCodium), TextEdit and CotEditor; after, any app from your Applications folder.
 - **Always up to date.** Save the file in your editor and the preview refreshes, keeping your place on the page.
 - **Your size.** Zoom in and out with ⌘+ and ⌘-, or with the buttons at the top. MDMAc remembers it.
@@ -63,6 +64,7 @@ YAML, TOML, `.env`, Dockerfile and ignore files keep opening in your editor: MDM
 
 - **Open a file:** double-click it in Finder, or drag it onto the MDMAc icon. When MDMAc starts on its own, the welcome window lists your recent files: click one, drop a file on the window, or click **Open .md file** (⌘O). **Window → Welcome to MDMAc** (⇧⌘1) brings it back.
 - **Jump to a section:** click a heading in the sidebar. The sidebar button at the top left hides it and gives the document the whole window.
+- **Search:** click **Find** or press ⌘F and type. Return or ⌘G goes to the next match, ⇧⌘G to the previous one, Esc closes the bar.
 - **Edit it:** click your editor's button at the top. Save, and the preview follows.
 - **Change the text size:** ⌘+ and ⌘-, or the magnifying glasses next to the editor buttons. ⌘0 goes back to 100%. The size applies to every window.
 - **Peek without opening:** select a Markdown file in Finder and press the space bar. Quick Look turns on after you open MDMAc once.
@@ -210,7 +212,7 @@ Pull requests only build the DMG and attach it to the run. A tag like `v1.0.1-rc
 ```
 Sources/MDMAc/            The app
   MDMAcApp.swift          App entry, Markdown types, theme
-  DocumentView.swift      Window: table of contents, preview, zoom and editor buttons
+  DocumentView.swift      Window: table of contents, preview, find bar, zoom and editor buttons
   Welcome.swift           Welcome window and recent files
   DocumentModel.swift     Web view, rendering, link handling
   FileWatcher.swift       Reload on save (also when editors replace the file)

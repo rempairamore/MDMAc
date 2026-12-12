@@ -67,4 +67,8 @@ pre.code .line::before {
 .t-key { color: var(--t-key); } .t-str { color: var(--t-str); } .t-num, .t-lit { color: var(--t-num); }
 .t-com { color: var(--muted); } .t-kw { color: var(--t-kw); } .t-var { color: var(--t-var); } .t-meta { color: var(--t-meta); }
 
+/* Find (render.js): every match, and the one the arrows are on */
+mark.find { background: #ffe680; color: #1f2328; }
+mark.find.current { background: #ff9d2e; }
+
 @media print { .markdown-body { padding: 0; } }
