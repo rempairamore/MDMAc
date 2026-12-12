@@ -17,7 +17,7 @@ struct SettingsView: View {
                     Button("Add editor…", action: addEditor)
                         .disabled(store.editors.count >= EditorStore.maxCount)
                     Spacer()
-                    Button("Restore defaults") { store.editors = EditorStore.defaults }
+                    Button("Restore defaults") { store.restoreDefaults() }
                 }
             } header: {
                 Text("Editor buttons (max \(EditorStore.maxCount))")
@@ -79,7 +79,7 @@ private struct EditorRow: View {
                     .labelsHidden()
                     .textFieldStyle(.plain)
                     .help("Text shown on the toolbar button")
-                Text(store.appURL(editor)?.deletingPathExtension().lastPathComponent ?? "Not installed")
+                Text(store.appURL(editor)?.deletingPathExtension().lastPathComponent ?? "Not installed: its button is hidden")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Spacer()

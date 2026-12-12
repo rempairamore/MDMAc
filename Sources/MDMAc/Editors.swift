@@ -7,15 +7,24 @@ struct Editor: Codable, Identifiable, Hashable {
     var label: String
 }
 
-/// The (max 3) editors shown in the toolbar, persisted in UserDefaults.
+/// The (max 3) editors shown in the toolbar, persisted in UserDefaults once the user changes them.
 final class EditorStore: ObservableObject {
     static let maxCount = 3
-    static let defaults = [
-        Editor(bundleID: "com.microsoft.VSCode", label: "VS Code"),
-        Editor(bundleID: "com.apple.TextEdit", label: "TextEdit"),
-        Editor(bundleID: "com.coteditor.CotEditor", label: "CotEditor"),
-    ]
     private static let key = "editors"
+
+    /// One button per row: the first editor of the row that is installed, if any.
+    private static let candidates = [
+        [Editor(bundleID: "com.microsoft.VSCode", label: "VS Code"), Editor(bundleID: "com.vscodium", label: "VSCodium")],
+        [Editor(bundleID: "com.apple.TextEdit", label: "TextEdit")],
+        [Editor(bundleID: "com.coteditor.CotEditor", label: "CotEditor")],
+    ]
+
+    /// The editors MDMAc picks itself: only apps that are on this Mac.
+    static var defaults: [Editor] { candidates.compactMap { $0.first(where: isInstalled) } }
+
+    static func isInstalled(_ editor: Editor) -> Bool {
+        NSWorkspace.shared.urlForApplication(withBundleIdentifier: editor.bundleID) != nil
+    }
 
     @Published var editors: [Editor] {
         didSet { UserDefaults.standard.set(try? JSONEncoder().encode(editors), forKey: Self.key) }
@@ -25,6 +34,15 @@ final class EditorStore: ObservableObject {
         let saved = UserDefaults.standard.data(forKey: Self.key)
             .flatMap { try? JSONDecoder().decode([Editor].self, from: $0) }
         editors = saved ?? Self.defaults
+    }
+
+    /// The editors that get a button: one the user picked and later removed from the Mac is left out.
+    var installed: [Editor] { editors.filter(Self.isInstalled) }
+
+    /// Back to MDMAc's own pick. Nothing is saved, so the pick keeps following what is installed.
+    func restoreDefaults() {
+        editors = Self.defaults
+        UserDefaults.standard.removeObject(forKey: Self.key)
     }
 
     func appURL(_ editor: Editor) -> URL? {

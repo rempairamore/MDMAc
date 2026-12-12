@@ -27,7 +27,7 @@ MDMAc opens your Markdown files in a clean, rendered preview. A table of content
 
 - **Read, don't edit.** Headings, tables, task lists, code blocks, images and links, rendered the way GitHub renders them. MDMAc never changes your files.
 - **Find your way.** The sidebar lists every heading and highlights the one you are reading. Click a heading to jump to it.
-- **Open in your editor.** Up to three buttons, one per editor: VS Code, TextEdit and CotEditor at first, any app from your Applications folder after.
+- **Open in your editor.** Up to three buttons, one per editor. At first they are the ones you have among VS Code (or VSCodium), TextEdit and CotEditor; after, any app from your Applications folder.
 - **Always up to date.** Save the file in your editor and the preview refreshes, keeping your place on the page.
 - **Your size.** Zoom in and out with ⌘+ and ⌘-, or with the buttons at the top. MDMAc remembers it.
 - **Pick up where you left off.** The welcome window lists the files you opened recently.
@@ -80,7 +80,7 @@ YAML, TOML, `.env`, Dockerfile and ignore files keep opening in your editor: MDM
   </picture>
 </p>
 
-- **Editor buttons:** choose up to three editors with **Add editor…**, rename a button by clicking its label, and change the order with the arrows: the top one is the leftmost in the window. **Restore defaults** brings back VS Code, TextEdit and CotEditor.
+- **Editor buttons:** choose up to three editors with **Add editor…**, rename a button by clicking its label, and change the order with the arrows: the top one is the leftmost in the window. **Restore defaults** brings back VS Code (or VSCodium), TextEdit and CotEditor, those that are installed.
 - **Theme:** automatic, light, dark or Dracula. Quick Look follows macOS for light and dark, and uses Dracula when you pick it here.
 - **Reload when the file changes:** turn it off if you prefer the preview to stay as it was when you opened it.
 - **Links** to other Markdown files open in MDMAc, links to websites open in your browser, and links to other files show them in Finder.
@@ -109,7 +109,7 @@ Add `--zap` to also remove its settings and caches. Without Homebrew, drag MDMAc
 | The space bar shows plain text or another app's preview | Open MDMAc once. If another app also previews Markdown (Glance, QLMarkdown…), turn off the one you don't want under **System Settings → General → Login Items & Extensions → Quick Look**. |
 | Quick Look still shows the old version after an update | Run `qlmanage -r` in Terminal. |
 | `.md` files still open in another app | **MDMAc → Settings → Make MDMAc the default**. |
-| An editor button says the editor isn't installed | Remove it in Settings and choose another editor with **Add editor…**. |
+| An editor button is missing | MDMAc only shows editors that are installed. In Settings, remove the one marked *Not installed* and choose another with **Add editor…**, or click **Restore defaults**. |
 | An image is missing | MDMAc shows images stored next to the file and images from the web. In Quick Look, images from the web may not appear. |
 | A `.env` file isn't in Finder or in the Open panel | Files whose name starts with a dot are hidden. Press ⇧⌘. (Shift, Command, period) to show them. |
 | MDMAc isn't under **Open With** for `.env.example`, `Dockerfile.dev`, `uv.lock` or `.mdx` | macOS suggests no app for extensions it doesn't know. Choose **Open With → Other…**, or drop the file on the MDMAc welcome window. Quick Look works for these files. |
