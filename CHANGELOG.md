@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.1
+
+- Editor buttons only show editors that are installed, and the first one is VS Code or, without it, VSCodium. Before, a VS Code button appeared on every Mac.
+- An editor you picked and later removed from your Mac stays in Settings, marked *Not installed*, so you can take it off the list. **Restore defaults** follows what is installed.
+
 ## v1.2.0
 
 - New files: YAML (`.yaml`, `.yml`), TOML (`pyproject.toml`, `uv.lock`, `Cargo.lock`…), `.env` files (`.env`, `.env.example`, `.env.local`, `prod.env`…), Dockerfiles (`Dockerfile`, `Dockerfile.dev`, `Containerfile`…) and ignore files (`.gitignore`, `.dockerignore`…) open with syntax highlighting and line numbers, in the app and in Quick Look. The sidebar lists the YAML keys, the TOML tables, the variables, the build stages or the sections.

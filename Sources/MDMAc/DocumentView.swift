@@ -32,7 +32,7 @@ struct DocumentView: View {
             // One toolbar item per editor, identified by its whole value: AppKit doesn't resize
             // an existing toolbar item when its content changes, so a changed editor gets a new item.
             ToolbarItemGroup(placement: .primaryAction) {
-                ForEach(store.editors, id: \.self) { editor in
+                ForEach(store.installed, id: \.self) { editor in
                     Button {
                         if let fileURL { store.open(fileURL, with: editor) }
                     } label: {
