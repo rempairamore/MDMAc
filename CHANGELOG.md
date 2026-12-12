@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0
+
+- New files: YAML (`.yaml`, `.yml`), `.env` files (`.env`, `.env.example`, `.env.local`, `prod.env`…), Dockerfiles (`Dockerfile`, `Dockerfile.dev`, `Containerfile`…) and ignore files (`.gitignore`, `.dockerignore`…) open with syntax highlighting and line numbers, in the app and in Quick Look. The sidebar lists the YAML keys, the variables, the build stages or the sections.
+- Dracula theme: pick it in Settings, next to light and dark. It colors the document, the sidebar and the Quick Look preview.
+- MDMAc is offered under **Open With** for YAML, `.env`, Dockerfile and ignore files, without becoming their default app.
+- The Open panel no longer greys out files that aren't Markdown, because `Dockerfile` and `.env` have no file type macOS could filter on. A file that isn't text is refused with a clear message.
+
 ## v1.1.0
 
 - Welcome window: MDMAc no longer starts on the Finder open panel. It shows your recent files (grouped by Today, Previous 7 days and Earlier) and a big **Open .md file** button. Drop a file on the window to open it, and reopen it any time with **Window → Welcome to MDMAc** (⇧⌘1).

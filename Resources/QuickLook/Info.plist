@@ -26,6 +26,24 @@
 				<string>net.ia.markdown</string>
 				<string>com.unknown.md</string>
 				<string>org.quarto.qmarkdown</string>
+				<string>public.yaml</string>
+				<!-- Dockerfile and .env: files macOS gives no type of their own -->
+				<string>public.data</string>
+				<!-- Quick Look matches public.data exactly, so the unknown extensions that .env and
+				     Dockerfile variants end with are listed by their dynamic type (.env.example,
+				     prod.env, Dockerfile.dev…). Other files with these extensions are declined. -->
+				<string>dyn.ah62d4rv4ge80n8dbrz2g23k</string> <!-- .example -->
+				<string>dyn.ah62d4rv4ge81g2prsb0gn</string> <!-- .sample -->
+				<string>dyn.ah62d4rv4ge80k4pxsu</string> <!-- .dist -->
+				<string>dyn.ah62d4rv4ge80n5x0</string> <!-- .env -->
+				<string>dyn.ah62d4rv4ge80255dqf0a</string> <!-- .local -->
+				<string>dyn.ah62d4rv4ge80k3p0</string> <!-- .dev -->
+				<string>dyn.ah62d4rv4ge80k3p0qz0g86drqz1hk</string> <!-- .development -->
+				<string>dyn.ah62d4rv4ge81a6xtqu</string> <!-- .prod -->
+				<string>dyn.ah62d4rv4ge81a6xtqv40g7dmr71a</string> <!-- .production -->
+				<string>dyn.ah62d4rv4ge81g7dbq7y0632</string> <!-- .staging -->
+				<string>dyn.ah62d4rv4ge81k3pxsu</string> <!-- .test -->
+				<string>dyn.ah62d4rv4ge80k55drrw1e3xmrvwu</string> <!-- .dockerfile -->
 			</array>
 		</dict>
 	</dict>

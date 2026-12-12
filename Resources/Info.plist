@@ -37,6 +37,19 @@
 			<key>LSHandlerRank</key><string>Alternate</string>
 			<key>LSItemContentTypes</key><array><string>public.plain-text</string></array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeName</key><string>YAML document</string>
+			<key>CFBundleTypeRole</key><string>Viewer</string>
+			<key>LSHandlerRank</key><string>Alternate</string>
+			<key>LSItemContentTypes</key><array><string>public.yaml</string></array>
+		</dict>
+		<!-- Dockerfile and .env have no type of their own on macOS, only public.data -->
+		<dict>
+			<key>CFBundleTypeName</key><string>Configuration file</string>
+			<key>CFBundleTypeRole</key><string>Viewer</string>
+			<key>LSHandlerRank</key><string>Alternate</string>
+			<key>LSItemContentTypes</key><array><string>public.data</string></array>
+		</dict>
 	</array>
 	<!-- macOS already defines net.daringfireball.markdown for .md/.markdown/.mdown (this import only
 	     matters where it doesn't). The other spellings get MDMAc's own type, a kind of Markdown. -->

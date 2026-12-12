@@ -81,9 +81,10 @@ enum DocumentOpener {
         }
     }
 
+    /// Any regular file may be dropped: Dockerfile and .env have no type to check, and
+    /// opening a file that isn't text fails with an alert.
     static func isReadable(_ url: URL) -> Bool {
-        guard let type = UTType(filenameExtension: url.pathExtension) else { return false }
-        return MarkdownDocument.readableContentTypes.contains(where: type.conforms(to:))
+        (try? url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true
     }
 }
 

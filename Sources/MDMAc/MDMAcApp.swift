@@ -12,12 +12,15 @@ extension UTType {
 }
 
 /// Read-only document: MDMAc never writes files, it only shows them.
+/// Markdown is rendered; YAML, dotenv and Dockerfile get a code view (the file name decides, in code.js).
 struct MarkdownDocument: FileDocument {
-    static var readableContentTypes: [UTType] { UTType.markdownTypes + [.plainText] }
+    // `.data` lets in the files macOS gives no type of their own: Dockerfile, .env, .env.example…
+    static var readableContentTypes: [UTType] { UTType.markdownTypes + [.plainText, .yaml, .data] }
     var text: String
 
     init(configuration: ReadConfiguration) throws {
-        guard let data = configuration.file.regularFileContents else {
+        // A NUL byte near the start means a binary file, which `.data` would otherwise let through.
+        guard let data = configuration.file.regularFileContents, !data.prefix(8192).contains(0) else {
             throw CocoaError(.fileReadCorruptFile)
         }
         text = String(decoding: data, as: UTF8.self)
@@ -29,7 +32,7 @@ struct MarkdownDocument: FileDocument {
 }
 
 enum Theme: String, CaseIterable, Identifiable {
-    case system, light, dark
+    case system, light, dark, dracula
     var id: Self { self }
 
     var title: String {
@@ -37,16 +40,21 @@ enum Theme: String, CaseIterable, Identifiable {
         case .system: "Automatic (follow macOS)"
         case .light: "Light"
         case .dark: "Dark"
+        case .dracula: "Dracula"
         }
     }
 
+    /// Dracula is a dark window whose document and sidebar take the Dracula palette (style.css).
     var appearance: NSAppearance? {
         switch self {
         case .system: nil
         case .light: NSAppearance(named: .aqua)
-        case .dark: NSAppearance(named: .darkAqua)
+        case .dark, .dracula: NSAppearance(named: .darkAqua)
         }
     }
+
+    static let draculaBackground = NSColor(srgbRed: 40 / 255, green: 42 / 255, blue: 54 / 255, alpha: 1)  // #282a36
+    static let draculaSidebar = NSColor(srgbRed: 33 / 255, green: 34 / 255, blue: 44 / 255, alpha: 1)     // #21222c
 
     static var current: Theme {
         Theme(rawValue: UserDefaults.standard.string(forKey: "theme") ?? "") ?? .system

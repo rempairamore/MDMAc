@@ -17,13 +17,22 @@ window.MDMAc = (() => {
     const y = window.scrollY;
     const base = document.querySelector('base') || document.head.appendChild(document.createElement('base'));
     base.href = p.base;
-    const md = p.md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''); // drop YAML front matter
-    content.innerHTML = marked.parse(md, { gfm: true });
+    const kind = MDMAcCode.kind(p.name);
+    content.classList.toggle('code', !!kind);
+    if (kind) {
+      // YAML, dotenv, Dockerfile: highlighted source; the sidebar lists keys, variables or stages.
+      content.innerHTML = MDMAcCode.html(p.md, kind);
+      headings = [...content.querySelectorAll('[data-outline]')];
+      post({ type: 'toc', items: headings.map((h) => ({ level: +h.dataset.level, text: h.dataset.outline })) });
+    } else {
+      const md = p.md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''); // drop YAML front matter
+      content.innerHTML = marked.parse(md, { gfm: true });
 
-    const used = new Set();
-    headings = [...content.querySelectorAll('h1, h2, h3, h4, h5, h6')];
-    headings.forEach((h) => { h.id = h.id || slug(h.textContent, used); });
-    post({ type: 'toc', items: headings.map((h) => ({ level: +h.tagName[1], text: h.textContent.trim() })) });
+      const used = new Set();
+      headings = [...content.querySelectorAll('h1, h2, h3, h4, h5, h6')];
+      headings.forEach((h) => { h.id = h.id || slug(h.textContent, used); });
+      post({ type: 'toc', items: headings.map((h) => ({ level: +h.tagName[1], text: h.textContent.trim() })) });
+    }
 
     window.scrollTo(0, keepScroll ? y : 0);
     active = -1;
@@ -40,7 +49,9 @@ window.MDMAc = (() => {
     if (Date.now() < pinnedUntil) return;
     const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     let i = headings.length - 1;
-    if (!atBottom) while (i >= 0 && headings[i].getBoundingClientRect().top > 80) i--;
+    // A heading is current once it is near the top. Code lines are dense: there, only the top line counts.
+    const limit = content.classList.contains('code') ? 40 : 80;
+    if (!atBottom) while (i >= 0 && headings[i].getBoundingClientRect().top > limit) i--;
     setActive(i);
   }
 
@@ -65,6 +76,8 @@ window.MDMAc = (() => {
 
   return {
     render,
+    // "dracula" switches the palette (style.css); light and dark follow the window's appearance.
+    setTheme: (name) => { document.documentElement.dataset.theme = name; },
     scrollToHeading: (i) => {
       if (!headings[i]) return;
       pinnedUntil = Date.now() + 800;
