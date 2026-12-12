@@ -18,15 +18,16 @@ window.MDMAc = (() => {
     const base = document.querySelector('base') || document.head.appendChild(document.createElement('base'));
     base.href = p.base;
     const kind = MDMAcCode.kind(p.name);
-    content.classList.toggle('code', !!kind);
-    if (kind) {
-      // YAML, dotenv, Dockerfile: highlighted source; the sidebar lists keys, variables or stages.
+    const code = kind && kind !== 'markdown';
+    content.classList.toggle('code', !!code);
+    if (code) {
+      // YAML, TOML, dotenv, Dockerfile…: highlighted source; the sidebar lists keys, variables or stages.
       content.innerHTML = MDMAcCode.html(p.md, kind);
       headings = [...content.querySelectorAll('[data-outline]')];
       post({ type: 'toc', items: headings.map((h) => ({ level: +h.dataset.level, text: h.dataset.outline })) });
     } else {
-      const md = p.md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''); // drop YAML front matter
-      content.innerHTML = marked.parse(md, { gfm: true });
+      const md = MDMAcCode.markdown(p.md, p.name); // no front matter, no MDX imports
+      content.innerHTML = marked.parse(md.source, { gfm: true, breaks: md.breaks });
 
       const used = new Set();
       headings = [...content.querySelectorAll('h1, h2, h3, h4, h5, h6')];

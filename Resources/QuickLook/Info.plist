@@ -27,6 +27,7 @@
 				<string>com.unknown.md</string>
 				<string>org.quarto.qmarkdown</string>
 				<string>public.yaml</string>
+				<string>public.toml</string>
 				<!-- Dockerfile and .env: files macOS gives no type of their own -->
 				<string>public.data</string>
 				<!-- Quick Look matches public.data exactly, so the unknown extensions that .env and
@@ -44,6 +45,10 @@
 				<string>dyn.ah62d4rv4ge81g7dbq7y0632</string> <!-- .staging -->
 				<string>dyn.ah62d4rv4ge81k3pxsu</string> <!-- .test -->
 				<string>dyn.ah62d4rv4ge80k55drrw1e3xmrvwu</string> <!-- .dockerfile -->
+				<!-- the same for .mdx and .mdc (Markdown), and for uv.lock, Cargo.lock, poetry.lock (TOML) -->
+				<string>dyn.ah62d4rv4ge8043d2</string> <!-- .mdx -->
+				<string>dyn.ah62d4rv4ge8043dd</string> <!-- .mdc -->
+				<string>dyn.ah62d4rv4ge80255drq</string> <!-- .lock -->
 			</array>
 		</dict>
 	</dict>

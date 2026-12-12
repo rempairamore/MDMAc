@@ -21,7 +21,7 @@
   </picture>
 </p>
 
-MDMAc opens your Markdown files in a clean, rendered preview. A table of contents on the left takes you to any section, and the buttons at the top open the same file in your editor with one click. Press the space bar on a Markdown file in Finder and you get the same preview in Quick Look, without opening the app. YAML, `.env`, Dockerfile and `.gitignore` files open too, with syntax highlighting.
+MDMAc opens your Markdown files in a clean, rendered preview. A table of contents on the left takes you to any section, and the buttons at the top open the same file in your editor with one click. Press the space bar on a Markdown file in Finder and you get the same preview in Quick Look, without opening the app. YAML, TOML, `.env`, Dockerfile and `.gitignore` files open too, with syntax highlighting.
 
 ## Features
 
@@ -32,8 +32,8 @@ MDMAc opens your Markdown files in a clean, rendered preview. A table of content
 - **Your size.** Zoom in and out with ⌘+ and ⌘-, or with the buttons at the top. MDMAc remembers it.
 - **Pick up where you left off.** The welcome window lists the files you opened recently.
 - **Quick Look.** Select a Markdown file in Finder and press the space bar for an instant preview.
-- **Every spelling of Markdown.** `.md`, `.markdown`, `.mkd`, `.mdown`, R Markdown (`.rmd`), Quarto (`.qmd`) and more.
-- **Config files too.** YAML (`.yaml`, `.yml`), `.env` files, Dockerfiles and ignore files (`.gitignore`, `.dockerignore`) open with syntax highlighting and line numbers, in the app and in Quick Look. The sidebar lists the YAML keys, the variables, the build stages or the sections.
+- **Every spelling of Markdown.** `.md`, `.markdown`, `.mkd`, `.mdown`, R Markdown (`.rmd`), Quarto (`.qmd`), MDX (`.mdx`), rules for AI assistants (`.mdc`, `.cursorrules`) and more. A `CHANGELOG` or `TODO` without an extension opens too.
+- **Config files too.** YAML (`.yaml`, `.yml`), TOML (`pyproject.toml`, `uv.lock`), `.env` files, Dockerfiles and ignore files (`.gitignore`, `.dockerignore`) open with syntax highlighting and line numbers, in the app and in Quick Look. The sidebar lists the YAML keys, the TOML tables, the variables, the build stages or the sections.
 - **Light, dark or Dracula.** Follows macOS, or pick a theme in Settings. [Dracula](https://draculatheme.com) colors the document, the sidebar and the Quick Look preview.
 - **Small and private.** A native app, under 1 MB to download, that works offline and never runs scripts hidden in a document.
 
@@ -57,7 +57,7 @@ brew install --cask rempairamore/tap/mdmac
 
 MDMAc opens the less common spellings (`.mkd`, `.rmd`, `.qmd`…) on its own. For `.md` and `.markdown`, open **MDMAc → Settings** (⌘,) and click **Make MDMAc the default**. In Finder you can also select a `.md` file, choose **File → Get Info**, pick MDMAc under **Open with** and click **Change All…**.
 
-YAML, `.env`, Dockerfile and ignore files keep opening in your editor: MDMAc never makes itself their default. You find it under **Open With**, and the space bar preview works right away.
+YAML, TOML, `.env`, Dockerfile and ignore files keep opening in your editor: MDMAc never makes itself their default. You find it under **Open With**, and the space bar preview works right away.
 
 ## Quick start
 
@@ -112,11 +112,12 @@ Add `--zap` to also remove its settings and caches. Without Homebrew, drag MDMAc
 | An editor button says the editor isn't installed | Remove it in Settings and choose another editor with **Add editor…**. |
 | An image is missing | MDMAc shows images stored next to the file and images from the web. In Quick Look, images from the web may not appear. |
 | A `.env` file isn't in Finder or in the Open panel | Files whose name starts with a dot are hidden. Press ⇧⌘. (Shift, Command, period) to show them. |
-| MDMAc isn't under **Open With** for `.env.example` or `Dockerfile.dev` | macOS suggests no app for extensions it doesn't know. Choose **Open With → Other…**, or drop the file on the MDMAc welcome window. Quick Look works for these files. |
+| MDMAc isn't under **Open With** for `.env.example`, `Dockerfile.dev`, `uv.lock` or `.mdx` | macOS suggests no app for extensions it doesn't know. Choose **Open With → Other…**, or drop the file on the MDMAc welcome window. Quick Look works for these files. |
 
 ## Good to know
 
 - MDMAc is a viewer: it reads files and never writes them.
+- In an `.mdx` file the `import` and `export` lines are hidden, and components show their text only: MDMAc doesn't run them.
 - Markdown can contain HTML. MDMAc shows it, but never runs scripts from a document, in the app or in Quick Look. Links to files that are not Markdown are shown in Finder, never launched.
 - YAML front matter at the top of a file (between `---` lines) is hidden.
 - `.env` files are shown as they are, secrets included, in the app and in Quick Look.
@@ -125,21 +126,25 @@ Add `--zap` to also remove its settings and caches. Without Homebrew, drag MDMAc
 <details>
 <summary><strong>Supported file types</strong></summary>
 
-**Markdown, rendered:** `.md`, `.markdown`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.markdn`, `.mdtxt`, `.mdtext`, `.rmd` (R Markdown), `.qmd` (Quarto) and `.livemd` (Livebook).
+**Markdown, rendered:** `.md`, `.markdown`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.markdn`, `.mdtxt`, `.mdtext`, `.rmd` (R Markdown), `.qmd` (Quarto), `.livemd` (Livebook), `.mdx` and `.mdc`. Also, by name:
+
+- Rules for AI assistants: `.cursorrules`, `.windsurfrules`, `.clinerules`
+- Project documents without an extension: `CHANGELOG`, `CHANGES`, `HISTORY`, `CONTRIBUTING`, `CONTRIBUTORS`, `AUTHORS`, `MAINTAINERS`, `TODO`, `NOTICE`. They are often plain text, so their line breaks are kept. macOS previews some of these names itself (`AUTHORS`, like `README` and `LICENSE`): for those, Quick Look shows plain text.
 
 **Shown as highlighted source:**
 
 - YAML: `.yaml`, `.yml`
+- TOML: `.toml`, `uv.lock`, `Cargo.lock`, `poetry.lock`, `pdm.lock`, `Pipfile`
 - dotenv: `.env`, names that start with `.env.` (`.env.example`, `.env.local`, `.env.production`…) and names that end with `.env` (`prod.env`)
 - Dockerfile: `Dockerfile`, `Containerfile`, names that start with `Dockerfile.` (`Dockerfile.dev`) and names that end with `.dockerfile`
 - Ignore files: `.gitignore`, `.dockerignore` and other names that start with a dot and end with `ignore` (`.npmignore`, `.eslintignore`…)
 - Copies of these that end with `.example`, `.sample` or `.dist`, such as `compose.yml.example`
 
-The file name decides. In Quick Look, the variants are recognized when they end with `.example`, `.sample`, `.dist`, `.env`, `.local`, `.dev`, `.development`, `.prod`, `.production`, `.staging`, `.test` or `.dockerfile`; the app opens all of them.
+The file name decides. In Quick Look, the variants are recognized when they end with `.example`, `.sample`, `.dist`, `.env`, `.local`, `.dev`, `.development`, `.prod`, `.production`, `.staging`, `.test` or `.dockerfile`; the app opens all of them. `.mdx`, `.mdc` and `.lock` are listed the same way.
 
 macOS knows the standard Markdown type (`net.daringfireball.markdown`) only for `.md`, `.markdown` and `.mdown`. MDMAc declares its own type, `app.mdmac.markdown`, for the other spellings. The app and Quick Look also accept the Markdown types other apps declare: `public.markdown`, `net.ia.markdown` (iA Writer), `com.unknown.md` and `org.quarto.qmarkdown` (Quarto).
 
-YAML has a system type, `public.yaml`. `Dockerfile` and `.env` have none (`public.data`), and their variants get a dynamic type from their extension: Quick Look matches those types exactly, so `Resources/QuickLook/Info.plist` lists them one by one.
+YAML has a system type, `public.yaml`. TOML has one (`public.toml`) only where an app declares it, so MDMAc declares it too. `Dockerfile` and `.env` have none (`public.data`), and their variants get a dynamic type from their extension: Quick Look matches those types exactly, so `Resources/QuickLook/Info.plist` lists them one by one.
 
 </details>
 
@@ -213,7 +218,7 @@ Sources/MDMAc/            The app
   SettingsView.swift      Settings window
 Sources/MDMAcQuickLook/   The Quick Look extension: a file to a self-contained HTML page
 Resources/                Info.plist files, sandbox entitlements, icon, web/ (page, stylesheet, renderer)
-  web/code.js             Code view for YAML, dotenv, Dockerfile and ignore files, shared by the app and Quick Look
+  web/code.js             Which view a file name gets, and the code view (YAML, TOML, dotenv, Dockerfile, ignore files); shared by the app and Quick Look
 tests/code.test.js        Checks for code.js: node tests/code.test.js
 scripts/build.sh          Universal build, signing, DMG
 scripts/make-icon.swift   Draws the app icon

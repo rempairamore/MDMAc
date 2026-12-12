@@ -3,7 +3,8 @@ import JavaScriptCore
 import QuickLookUI
 import UniformTypeIdentifiers
 
-/// Quick Look (space bar) preview for Markdown, YAML, dotenv and Dockerfile. Returns a
+/// Quick Look (space bar) preview for Markdown and for the code views of code.js (YAML, TOML,
+/// dotenv, Dockerfile, ignore files). Returns a
 /// self-contained HTML page made with the same code and stylesheet as the MDMAc window.
 ///
 /// Dockerfile and .env have no type of their own on macOS, so the extension is registered for
@@ -31,19 +32,22 @@ enum MarkdownPage {
         ctx.evaluateScript(try String(contentsOf: markedURL, encoding: .utf8))
         ctx.evaluateScript(try String(contentsOf: codeURL, encoding: .utf8))
 
-        // The file name picks a code view (code.js). Without one, only text types are Markdown:
-        // anything else came in through `public.data` and isn't ours to show.
-        let kindValue = ctx.objectForKeyedSubscript("MDMAcCode")?.invokeMethod("kind", withArguments: [url.lastPathComponent])
+        // The file name picks the view (code.js). A name it doesn't know is Markdown only when the
+        // file has a text type: anything else came in through `public.data` and isn't ours to show.
+        let name = url.lastPathComponent
+        let kindValue = ctx.objectForKeyedSubscript("MDMAcCode")?.invokeMethod("kind", withArguments: [name])
         let kind = kindValue?.isString == true ? kindValue?.toString() : nil
         if kind == nil {
             let type = try? url.resourceValues(forKeys: [.contentTypeKey]).contentType
             guard type?.conforms(to: .text) == true else { throw UnsupportedFile() }
         }
-        let source = String(decoding: try Data(contentsOf: url), as: UTF8.self)
-        ctx.setObject(source, forKeyedSubscript: "mdmacSource" as NSString)
+        let data = try Data(contentsOf: url)
+        guard !data.prefix(8192).contains(0) else { throw UnsupportedFile() } // binary, whatever its name
+        ctx.setObject(String(decoding: data, as: UTF8.self), forKeyedSubscript: "mdmacSource" as NSString)
+        ctx.setObject(name, forKeyedSubscript: "mdmacName" as NSString)
         let css = try String(contentsOf: cssURL, encoding: .utf8)
 
-        if let kind {
+        if let kind, kind != "markdown" {
             ctx.setObject(kind, forKeyedSubscript: "mdmacKind" as NSString)
             let body = ctx.evaluateScript("MDMAcCode.html(mdmacSource, mdmacKind)")
             guard ctx.exception == nil, let body, body.isString else { throw RenderError() }
@@ -59,8 +63,10 @@ enum MarkdownPage {
             const local = (u) => !/^([a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(u);
             const inline = (u) => (local(u) && mdmacImage(u)) || u;
             const inlineSet = (v) => v.split(',').map((c) => c.trim().replace(/^\\S+/, inline)).join(', ');
-            marked.parse(mdmacSource.replace(/^---\\r?\\n[\\s\\S]*?\\r?\\n---\\r?\\n/, ''), {
+            const md = MDMAcCode.markdown(mdmacSource, mdmacName); // no front matter, no MDX imports
+            marked.parse(md.source, {
               gfm: true,
+              breaks: md.breaks,
               walkTokens(t) {
                 if (t.type === 'image') t.href = inline(t.href);
                 if (t.type === 'html') t.text = t.text.replace(/(\\s(src|srcset)\\s*=\\s*)(["'])(.*?)\\3/gi,

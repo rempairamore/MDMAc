@@ -43,6 +43,12 @@
 			<key>LSHandlerRank</key><string>Alternate</string>
 			<key>LSItemContentTypes</key><array><string>public.yaml</string></array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeName</key><string>TOML document</string>
+			<key>CFBundleTypeRole</key><string>Viewer</string>
+			<key>LSHandlerRank</key><string>Alternate</string>
+			<key>LSItemContentTypes</key><array><string>public.toml</string></array>
+		</dict>
 		<!-- Dockerfile and .env have no type of their own on macOS, only public.data -->
 		<dict>
 			<key>CFBundleTypeName</key><string>Configuration file</string>
@@ -64,6 +70,17 @@
 				<key>public.filename-extension</key>
 				<array><string>md</string><string>markdown</string><string>mdown</string></array>
 				<key>public.mime-type</key><array><string>text/markdown</string></array>
+			</dict>
+		</dict>
+		<!-- macOS has no type for TOML: it exists only where an app such as CotEditor declares it -->
+		<dict>
+			<key>UTTypeIdentifier</key><string>public.toml</string>
+			<key>UTTypeDescription</key><string>TOML document</string>
+			<key>UTTypeConformsTo</key><array><string>public.plain-text</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key><array><string>toml</string></array>
+				<key>public.mime-type</key><array><string>application/toml</string></array>
 			</dict>
 		</dict>
 	</array>
